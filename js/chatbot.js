@@ -155,7 +155,17 @@
       • 🌐 <strong>Portfolio:</strong> You can also browse his contact section right here!`;
     }
 
-    // 8. Fun / Jokes
+    // 8. FAQ
+    if (/faq|frequently asked|questions/i.test(q)) {
+      return `Here are some of the most common questions about Suraj:<br><br>
+      • <strong>Who is he?</strong> An AI Native Full Stack Developer & BCA student.<br>
+      • <strong>What is his stack?</strong> React, Next.js, Node.js, Express, Python, PostgreSQL, MongoDB, Docker.<br>
+      • <strong>What projects?</strong> ToolsFourge, Habit Tracker, Trading Journal, TradeFourge.<br>
+      • <strong>Availability?</strong> Open for full-time roles, internships, and freelance projects!<br><br>
+      Check out the full <strong>FAQ section</strong> right above the footer for more details!`;
+    }
+
+    // 9. Fun / Jokes
     if (/joke|funny|laugh/i.test(q)) {
       const jokes = [
         "Why do programmers prefer dark mode? Because light attracts bugs! 🐛",

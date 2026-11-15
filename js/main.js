@@ -314,5 +314,24 @@ document.addEventListener('DOMContentLoaded', () => {
   if (currentYearSpan) {
     currentYearSpan.textContent = new Date().getFullYear();
   }
+
+  // -------------------------------------------------------------------------
+  // 11. FAQ Accordion Toggle (Kiwi Style)
+  // -------------------------------------------------------------------------
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  faqQuestions.forEach(question => {
+    question.addEventListener('click', () => {
+      const parent = question.parentElement;
+      const wasActive = parent.classList.contains('active');
+
+      // Close all other open items for a neat accordion experience
+      faqQuestions.forEach(q => q.parentElement.classList.remove('active'));
+
+      // If it wasn't active, open it
+      if (!wasActive) {
+        parent.classList.add('active');
+      }
+    });
+  });
 });
 
