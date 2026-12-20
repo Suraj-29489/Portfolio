@@ -209,7 +209,11 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.95 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="apple-glass-pill fixed bottom-24 right-4 sm:right-6 z-[1500] w-[min(calc(100vw-32px),385px)] h-[min(72vh,530px)] rounded-2xl flex flex-col overflow-hidden"
+            className="fixed bottom-24 right-4 sm:right-6 z-[1500] w-[min(calc(100vw-32px),385px)] h-[min(72vh,530px)] rounded-2xl border backdrop-blur-2xl shadow-[0_24px_64px_rgba(0,0,0,0.45)] flex flex-col overflow-hidden"
+            style={{
+              background: 'var(--chat-panel-bg)',
+              borderColor: 'var(--chat-panel-border)',
+            }}
           >
             {/* Header */}
             <div
@@ -371,8 +375,8 @@ export default function ChatWidget() {
                 placeholder={isLoading ? 'Yamada is typing...' : 'Ask Yamada anything...'}
                 className="flex-1 px-3.5 py-2 rounded-full text-sm border text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-purple-500 disabled:opacity-60"
                 style={{
-                  background: 'var(--glass-bg-strong)',
-                  borderColor: 'var(--glass-border)',
+                  background: 'var(--chat-input-bg)',
+                  borderColor: 'var(--chat-panel-border)',
                 }}
               />
               <button

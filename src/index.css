@@ -49,8 +49,11 @@
 
   --panel-inset-bg: rgba(8, 5, 16, 0.46);
   --footer-bg: rgba(8, 5, 16, 0.42);
-  --chat-chrome-bg: rgba(0, 0, 0, 0.24);
-  --chat-bot-bg: rgba(255, 255, 255, 0.08);
+  --chat-chrome-bg: rgba(16, 19, 32, 0.96);
+  --chat-panel-bg: rgba(12, 14, 24, 0.94);
+  --chat-panel-border: rgba(255, 255, 255, 0.15);
+  --chat-bot-bg: #1a1d2e;
+  --chat-input-bg: rgba(26, 29, 46, 0.98);
   --chat-link-bg: rgba(168, 85, 247, 0.22);
   --chat-link-text: #bae6fd;
   --chat-link-border: rgba(56, 189, 248, 0.35);
@@ -111,8 +114,11 @@
 
   --panel-inset-bg: rgba(248, 245, 255, 0.9);
   --footer-bg: rgba(255, 255, 255, 0.75);
-  --chat-chrome-bg: rgba(243, 232, 255, 0.55);
-  --chat-bot-bg: rgba(241, 245, 249, 0.95);
+  --chat-chrome-bg: rgba(248, 250, 252, 0.98);
+  --chat-panel-bg: rgba(255, 255, 255, 0.95);
+  --chat-panel-border: rgba(226, 232, 240, 0.85);
+  --chat-bot-bg: #f1f5f9;
+  --chat-input-bg: #ffffff;
   --chat-link-bg: rgba(237, 233, 254, 0.95);
   --chat-link-text: #4c1d95;
   --chat-link-border: rgba(167, 139, 250, 0.55);
