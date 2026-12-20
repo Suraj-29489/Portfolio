@@ -51,13 +51,13 @@
         demo: "https://trading-journal-fourge.vercel.app//"
       },
       {
-        name: "TradeFourge",
-        tag: "CLI / Tools",
-        category: "Tools & CLI",
-        tech: "JavaScript, HTML, CSS",
-        description: "A command-line terminal tool engineered for traders to efficiently log, analyze, and visualize trades with performance analytics and export features.",
-        code: "https://github.com/Suraj-29489/TradeFourge",
-        demo: "https://tradefourge.vercel.app/"
+        name: "TradeSync - Trading Journal & Analytics",
+        tag: "Full Stack / Web App (by TradeSync Labs)",
+        category: "Full Stack & Tools",
+        tech: "Next.js, React, TypeScript, Tailwind CSS, Gemini AI, Chart.js, Google Drive API",
+        description: "A fast, clean, and modern trading journal & performance analytics terminal with Google OAuth 2.0, Google Drive cloud sync, Gemini-powered TradeSync AI strategy bot, advanced CSV import (MT4/MT5, cTrader, Tradovate, Exness), interactive KPI metrics, Chart.js equity curves, and a monthly trading calendar heatmap.",
+        code: "https://github.com/Suraj-29489/TradeSyncLabs",
+        demo: "https://github.com/Suraj-29489/TradeSyncLabs#readme"
       }
     ],
 
@@ -72,7 +72,7 @@
     "💼 What projects has Suraj built?",
     "⚡ What are his core skills?",
     "🎓 Tell me about his education & background",
-    "📈 What is TradeFourge & Trading Journal?",
+    "📈 What is TradeSync & Trading Journal?",
     "📬 How can I contact Suraj?"
   ];
 
@@ -101,7 +101,7 @@
     }
 
     // 4. Projects Query
-    if (/project|portfolio|toolsfourge|habit tracker|trading journal|tradefourge|apps|work/i.test(q)) {
+    if (/project|portfolio|toolsfourge|habit tracker|trading journal|tradesync|tradefourge|apps|work/i.test(q)) {
       // Specific project checks
       if (/toolsfourge/i.test(q)) {
         const p = PORTFOLIO_DATA.projects[0];
@@ -115,9 +115,9 @@
         const p = PORTFOLIO_DATA.projects[2];
         return `📊 <strong>${p.name}</strong> (${p.tag})<br><br>${p.description}<br><br>• <strong>Tech Stack:</strong> ${p.tech}<br>• <strong>Live Demo:</strong> <a href="${p.demo}" target="_blank" rel="noopener">Visit Trading Journal</a><br>• <strong>Source Code:</strong> <a href="${p.code}" target="_blank" rel="noopener">GitHub Repo</a>`;
       }
-      if (/tradefourge/i.test(q)) {
+      if (/tradesync|tradefourge/i.test(q)) {
         const p = PORTFOLIO_DATA.projects[3];
-        return `💻 <strong>${p.name}</strong> (${p.tag})<br><br>${p.description}<br><br>• <strong>Tech Stack:</strong> ${p.tech}<br>• <strong>Live Demo:</strong> <a href="${p.demo}" target="_blank" rel="noopener">Visit TradeFourge</a><br>• <strong>Source Code:</strong> <a href="${p.code}" target="_blank" rel="noopener">GitHub Repo</a>`;
+        return `📈 <strong>${p.name}</strong> (${p.tag})<br><br>${p.description}<br><br>• <strong>Tech Stack:</strong> ${p.tech}<br>• <strong>Docs / README:</strong> <a href="${p.demo}" target="_blank" rel="noopener">View TradeSync Docs</a><br>• <strong>Source Code:</strong> <a href="${p.code}" target="_blank" rel="noopener">GitHub Repo</a>`;
       }
 
       // General projects overview
@@ -125,7 +125,7 @@
       1. 🛠️ <strong>ToolsFourge:</strong> Daily life utilities, calculators, and productivity tools.<br>
       2. 📅 <strong>Habit Tracker:</strong> Daily habit and consistency tracking app.<br>
       3. 📊 <strong>Trading Journal:</strong> Comprehensive trade logging and performance analytics web app.<br>
-      4. 💻 <strong>TradeFourge:</strong> CLI tool for traders to analyze and visualize trading data.<br><br>
+      4. 📈 <strong>TradeSync (by TradeSync Labs):</strong> Modern trading journal & analytics terminal with Google Drive sync, Gemini AI bot, CSV import, equity curves, and calendar heatmaps.<br><br>
       <em>Tip: Click any project link above in the Projects section to view live demos and source code!</em>`;
     }
 
@@ -160,7 +160,7 @@
       return `Here are some of the most common questions about Suraj:<br><br>
       • <strong>Who is he?</strong> An AI Native Full Stack Developer & BCA student.<br>
       • <strong>What is his stack?</strong> React, Next.js, Node.js, Express, Python, PostgreSQL, MongoDB, Docker.<br>
-      • <strong>What projects?</strong> ToolsFourge, Habit Tracker, Trading Journal, TradeFourge.<br>
+      • <strong>What projects?</strong> ToolsFourge, Habit Tracker, Trading Journal, TradeSync (by TradeSync Labs).<br>
       • <strong>Availability?</strong> Open for full-time roles, internships, and freelance projects!<br><br>
       Check out the full <strong>FAQ section</strong> right above the footer for more details!`;
     }
@@ -183,7 +183,7 @@
     // 10. Fallback with Recommendations
     return `I might not have the exact answer to that specific phrasing, but I can tell you all about Suraj's work! 💡<br><br>
     Try asking about:<br>
-    • 💼 <strong>Projects</strong> (ToolsFourge, Habit Tracker, Trading Journal, TradeFourge)<br>
+    • 💼 <strong>Projects</strong> (ToolsFourge, Habit Tracker, Trading Journal, TradeSync)<br>
     • ⚡ <strong>Skills</strong> (Frontend, Backend, Databases, Tools)<br>
     • 🎓 <strong>Education</strong> (BCA student & background)<br>
     • 📬 <strong>Contact details</strong> & GitHub/Instagram`;

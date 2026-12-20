@@ -94,14 +94,17 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  background-color: #05020a;
+}
+
+html[data-theme="light"] {
+  background-color: #f5f3ff;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background: radial-gradient(1200px 600px at 10% 10%, rgba(168, 85, 247, 0.08), transparent 70%),
-              radial-gradient(800px 400px at 90% 90%, rgba(236, 72, 153, 0.06), transparent 70%),
-              var(--bg-primary);
-  background-attachment: fixed;
+  background: transparent;
+  isolation: isolate;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
@@ -110,10 +113,7 @@ body {
 }
 
 [data-theme="light"] body {
-  background: radial-gradient(1200px 600px at 10% 10%, rgba(147, 51, 234, 0.05), transparent 70%),
-              radial-gradient(800px 400px at 90% 90%, rgba(219, 39, 119, 0.04), transparent 70%),
-              var(--bg-primary);
-  background-attachment: fixed;
+  background: transparent;
 }
 
 a {
@@ -146,53 +146,22 @@ button {
 /* --------------------------------------------------------------------------
    3. Utility Classes, Layout & Live Animated Background
    -------------------------------------------------------------------------- */
-/* Live Animated Background Particles (Kiwi-Shio Cloud Fly) */
-#animated-bg {
+/* Live Animated Background (Minecraft End Portal Parallax Canvas) */
+#end-portal-bg {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
-  overflow: hidden;
+  display: block;
+  background-color: #05020a;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
-.particle {
-  position: absolute;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
-  border-radius: 50%;
-  opacity: 0;
-  animation: cloud-fly linear infinite;
-  will-change: transform, opacity;
-}
-
-[data-theme="light"] .particle {
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, transparent 70%);
-}
-
-@keyframes cloud-fly {
-  0% {
-    opacity: 0;
-    transform: translateX(-10vw) translateY(0) scale(1) rotate(0deg);
-  }
-  10% {
-    opacity: 0.8;
-  }
-  90% {
-    opacity: 0.8;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(110vw) translateY(20vh) scale(1.3) rotate(180deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .particle {
-    animation: none;
-    display: none;
-  }
+[data-theme="light"] #end-portal-bg {
+  background-color: #f5f3ff;
 }
 
 main {

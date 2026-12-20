@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-primary: #f5f2fd;
+  --text-secondary: #cfc7e6;
+  --text-muted: #9f91ba;
+
+  --accent-primary: #a855f7;
+  --accent-secondary: #c084fc;
+  --accent-pink: #ec4899;
+  --accent-electric: #38bdf8;
+  --accent-gradient: linear-gradient(135deg, #a855f7 0%, #c084fc 45%, #ec4899 100%);
+  --accent-gradient-vivid: linear-gradient(135deg, #a855f7 0%, #c084fc 42%, #ec4899 78%, #38bdf8 100%);
+
+  /* Apple Liquid Glass - Dark Mode */
+  --glass-bg: rgba(15, 18, 30, 0.45);
+  --glass-bg-strong: rgba(15, 18, 30, 0.62);
+  --glass-bg-hover: rgba(24, 28, 46, 0.56);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-hover: rgba(255, 255, 255, 0.28);
+  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  --glass-filter: blur(24px) saturate(180%);
+  --spotlight-color: rgba(168, 85, 247, 0.16);
+  --spotlight-cyan: rgba(56, 189, 248, 0.09);
+
+  --pill-bg: rgba(168, 85, 247, 0.11);
+  --pill-border: rgba(192, 132, 252, 0.24);
+  --pill-text: #e9d5ff;
+  --pill-icon: #c084fc;
+  --skill-pill-bg: rgba(255, 255, 255, 0.05);
+  --skill-pill-text: #f5f2fd;
+
+  --preview-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(15, 23, 42, 0.45) 55%, rgba(56, 189, 248, 0.16) 100%);
+  --preview-icon: rgba(233, 213, 255, 0.85);
+  --badge-pill-bg: rgba(8, 5, 16, 0.72);
+  --badge-pill-text: #e0f2fe;
+  --badge-pill-border: rgba(56, 189, 248, 0.35);
+
+  --trait-icon-bg: rgba(168, 85, 247, 0.16);
+  --trait-icon-border: rgba(56, 189, 248, 0.25);
+  --trait-icon-color: #d8b4fe;
+  --eyebrow-color: #38bdf8;
+  --eyebrow-dot: #38bdf8;
+
+  --panel-inset-bg: rgba(8, 5, 16, 0.46);
+  --footer-bg: rgba(8, 5, 16, 0.42);
+  --chat-chrome-bg: rgba(0, 0, 0, 0.24);
+  --chat-bot-bg: rgba(255, 255, 255, 0.08);
+  --chat-link-bg: rgba(168, 85, 247, 0.22);
+  --chat-link-text: #bae6fd;
+  --chat-link-border: rgba(56, 189, 248, 0.35);
+  --btn-ghost-bg: rgba(255, 255, 255, 0.05);
+  --btn-ghost-border: rgba(192, 132, 252, 0.25);
+
+  --cta-solid-bg: #ffffff;
+  --cta-solid-text: #0f172a;
+  --cta-solid-shadow: 0 10px 30px rgba(255, 255, 255, 0.16);
+  --chat-trigger-bg: rgba(15, 18, 30, 0.52);
+  --chat-trigger-border: rgba(255, 255, 255, 0.18);
+  --chat-trigger-text: #f8fafc;
+  --chat-trigger-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] {
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-primary: #7e22ce;
+  --accent-secondary: #9333ea;
+  --accent-pink: #db2777;
+  --accent-electric: #0284c7;
+  --accent-gradient: linear-gradient(135deg, #7e22ce 0%, #9333ea 50%, #db2777 100%);
+  --accent-gradient-vivid: linear-gradient(135deg, #7e22ce 0%, #9333ea 45%, #db2777 80%, #0284c7 100%);
+
+  /* Apple Liquid Glass - Light Mode */
+  --glass-bg: rgba(255, 255, 255, 0.52);
+  --glass-bg-strong: rgba(255, 255, 255, 0.64);
+  --glass-bg-hover: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-hover: rgba(255, 255, 255, 0.92);
+  --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 8px 32px rgba(90, 60, 140, 0.08);
+  --glass-filter: blur(24px) saturate(180%);
+  --spotlight-color: rgba(147, 51, 234, 0.09);
+  --spotlight-cyan: rgba(14, 165, 233, 0.06);
+
+  --pill-bg: rgba(243, 232, 255, 0.92);
+  --pill-border: rgba(192, 132, 252, 0.55);
+  --pill-text: #581c87;
+  --pill-icon: #7e22ce;
+  --skill-pill-bg: rgba(241, 245, 249, 0.92);
+  --skill-pill-text: #1e293b;
+
+  --preview-bg: linear-gradient(135deg, rgba(233, 213, 255, 0.72) 0%, rgba(224, 231, 255, 0.72) 52%, rgba(207, 250, 254, 0.68) 100%);
+  --preview-icon: #4338ca;
+  --badge-pill-bg: rgba(255, 255, 255, 0.92);
+  --badge-pill-text: #312e81;
+  --badge-pill-border: rgba(129, 140, 248, 0.5);
+
+  --trait-icon-bg: rgba(243, 232, 255, 0.95);
+  --trait-icon-border: rgba(192, 132, 252, 0.55);
+  --trait-icon-color: #6b21a8;
+  --eyebrow-color: #0369a1;
+  --eyebrow-dot: #0284c7;
+
+  --panel-inset-bg: rgba(248, 245, 255, 0.9);
+  --footer-bg: rgba(255, 255, 255, 0.75);
+  --chat-chrome-bg: rgba(243, 232, 255, 0.55);
+  --chat-bot-bg: rgba(241, 245, 249, 0.95);
+  --chat-link-bg: rgba(237, 233, 254, 0.95);
+  --chat-link-text: #4c1d95;
+  --chat-link-border: rgba(167, 139, 250, 0.55);
+  --btn-ghost-bg: rgba(241, 245, 249, 0.92);
+  --btn-ghost-border: rgba(147, 51, 234, 0.28);
+
+  --cta-solid-bg: #0f172a;
+  --cta-solid-text: #ffffff;
+  --cta-solid-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+  --chat-trigger-bg: rgba(255, 255, 255, 0.56);
+  --chat-trigger-border: rgba(255, 255, 255, 0.78);
+  --chat-trigger-text: #0f172a;
+  --chat-trigger-shadow: 0 8px 32px rgba(90, 60, 140, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #05020a;
+}
+
+html[data-theme="light"] {
+  background-color: #f6f4ff;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: transparent;
+  isolation: isolate;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Section Tag */
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.36rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #e9d5ff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.12);
+}
+
+[data-theme="light"] .section-tag {
+  background: rgba(147, 51, 234, 0.09);
+  border-color: rgba(147, 51, 234, 0.25);
+  color: #6b21a8;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  background: linear-gradient(95deg, #f8fafc 0%, #e9d5ff 35%, #c084fc 68%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .section-title {
+  background: linear-gradient(95deg, #1e1b4b 0%, #7e22ce 50%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-vivid {
+  background: var(--accent-gradient-vivid);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Reusable Apple Liquid Glass Utility Classes */
+.apple-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner-glow);
+}
+
+.apple-glass-pill {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner-glow);
+}
+
+/* Deep Space Frosted / Apple Liquid Glass Surface + Specular Rim + Spotlight */
+.glass-surface {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner-glow);
+  overflow: hidden;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
+}
+
+.glass-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.08) 42%, rgba(255, 255, 255, 0.22));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 0.28s ease;
+}
+
+[data-theme="light"] .glass-surface::before {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.72));
+  opacity: 0.85;
+}
+
+.glass-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight-color),
+    var(--spotlight-cyan) 42%,
+    transparent 72%
+  );
+  transition: opacity 0.32s ease;
+  z-index: 0;
+}
+
+.glass-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-surface:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-inner-glow), 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 26px rgba(168, 85, 247, 0.16);
+}
+
+.glass-surface:hover::before,
+.glass-surface:hover::after {
+  opacity: 1;
+}
+
+/* Typewriter cursor */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typed-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  background: var(--accent-electric);
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  animation: blink-cursor 0.9s steps(2, start) infinite;
+}
+
+/* Floating avatar chip animation */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-1 {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: float-slow 6s ease-in-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-1,
+  .animate-float-2,
+  .typed-cursor {
+    animation: none !important;
+  }
+}

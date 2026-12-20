@@ -333,5 +333,112 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // -------------------------------------------------------------------------
+  // 12. Sliding Active Indicator for Floating Pill Navbar
+  // -------------------------------------------------------------------------
+  const navSlider = document.getElementById('nav-slider');
+
+  function updateNavSlider() {
+    if (!navSlider || !navLinks) return;
+    if (window.innerWidth <= 768) {
+      navSlider.classList.remove('ready');
+      return;
+    }
+    const activeLink = navLinks.querySelector('.nav-link.active');
+    if (!activeLink) return;
+    const containerRect = navLinks.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    navSlider.style.width = `${linkRect.width}px`;
+    navSlider.style.transform = `translateX(${linkRect.left - containerRect.left}px)`;
+    navSlider.classList.add('ready');
+  }
+
+  // Update on load, resize, click, and scrollspy
+  requestAnimationFrame(updateNavSlider);
+  window.addEventListener('resize', updateNavSlider, { passive: true });
+  window.addEventListener('scroll', updateNavSlider, { passive: true });
+  allNavLinks.forEach(link => {
+    link.addEventListener('click', () => requestAnimationFrame(updateNavSlider));
+  });
+
+  // -------------------------------------------------------------------------
+  // 13. Cursor-Following Radial Spotlight Glow on Glass Surfaces
+  // -------------------------------------------------------------------------
+  const glassSurfaces = document.querySelectorAll('.glass-surface');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  glassSurfaces.forEach(surface => {
+    surface.addEventListener('pointermove', (e) => {
+      const rect = surface.getBoundingClientRect();
+      surface.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      surface.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }, { passive: true });
+  });
+
+  // Subtle 3D tilt on project cards & hero avatar card
+  if (!reducedMotion) {
+    const tiltCards = document.querySelectorAll('.project-card, .avatar-card');
+    tiltCards.forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        if (window.innerWidth <= 768) return;
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rotX = (0.5 - py) * 6;
+        const rotY = (px - 0.5) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+      }, { passive: true });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 14. Staggered Scroll Reveal Delays (within each section)
+  // -------------------------------------------------------------------------
+  document.querySelectorAll('section .bento-grid, section .projects-grid, section .faq-container').forEach(group => {
+    const items = group.querySelectorAll('.reveal');
+    items.forEach((item, idx) => {
+      item.style.transitionDelay = `${Math.min(idx * 55, 280)}ms`;
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // 15. One-Click Copy Email Button (Contact Section)
+  // -------------------------------------------------------------------------
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  const copyEmailLabel = document.getElementById('copy-email-label');
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.getAttribute('data-email') || 'surajkoley009@gmail.com';
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+        copyEmailBtn.classList.add('copied');
+        if (copyEmailLabel) copyEmailLabel.textContent = 'Copied to Clipboard!';
+        showToast('📋 Email copied: ' + email);
+        setTimeout(() => {
+          copyEmailBtn.classList.remove('copied');
+          if (copyEmailLabel) copyEmailLabel.textContent = 'Copy Email Address';
+        }, 2200);
+      } catch {
+        showToast('⚠️ Could not copy automatically. Email: ' + email);
+      }
+    });
+  }
 });
 
