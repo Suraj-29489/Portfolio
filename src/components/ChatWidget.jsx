@@ -64,8 +64,11 @@ export default function ChatWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const [mood, setMood] = useState('idle');
   const [guideTarget, setGuideTarget] = useState(null);
+  const [leftToast, setLeftToast] = useState(false);
   const endRef = useRef(null);
   const moodTimerRef = useRef(null);
+  const rageTimerRef = useRef(null);
+  const leftToastTimerRef = useRef(null);
 
   const flashMood = useCallback((nextMood, duration = 5000) => {
     setMood(nextMood);
@@ -78,6 +81,8 @@ export default function ChatWidget() {
   useEffect(() => {
     return () => {
       if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
+      if (rageTimerRef.current) clearTimeout(rageTimerRef.current);
+      if (leftToastTimerRef.current) clearTimeout(leftToastTimerRef.current);
     };
   }, []);
 
@@ -122,11 +127,27 @@ export default function ChatWidget() {
         throw new Error(data.error || 'Could not reach Yamada right now.');
       }
 
+      const shouldClose = /\[\[CLOSE_CHAT\]\]/i.test(data.reply);
+      const cleanReply = data.reply.replace(/\[\[CLOSE_CHAT\]\]/gi, '').trim();
+
       setMessages((prev) => [
         ...prev,
-        { id: `b-${Date.now()}`, sender: 'bot', text: data.reply },
+        { id: `b-${Date.now()}`, sender: 'bot', text: cleanReply },
       ]);
-      flashMood(detectMood(data.reply));
+
+      if (shouldClose) {
+        flashMood('angry', 2400);
+        if (rageTimerRef.current) clearTimeout(rageTimerRef.current);
+        rageTimerRef.current = setTimeout(() => {
+          setOpen(false);
+          setMood('idle');
+          setLeftToast(true);
+          if (leftToastTimerRef.current) clearTimeout(leftToastTimerRef.current);
+          leftToastTimerRef.current = setTimeout(() => setLeftToast(false), 2600);
+        }, 2300);
+      } else {
+        flashMood(detectMood(cleanReply));
+      }
     } catch (err) {
       setMessages((prev) => [
         ...prev,
@@ -170,10 +191,27 @@ export default function ChatWidget() {
         onGuideComplete={handleGuideComplete}
       />
 
+      {/* Playful Rage-Quit Pill Toast */}
+      <AnimatePresence>
+        {leftToast && !open && (
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.92 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-[150px] right-5 sm:right-6 z-[1560] pointer-events-none px-3.5 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-rose-500 to-purple-600 border border-white/25 shadow-lg whitespace-nowrap"
+          >
+            Yamada left the chat 😤
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Floating Pixel-Alien Chat Pill Button */}
       <motion.button
         type="button"
         onClick={() => {
+          if (rageTimerRef.current) clearTimeout(rageTimerRef.current);
+          setLeftToast(false);
           setOpen((o) => {
             const next = !o;
             flashMood(next ? 'happy' : 'idle', 2400);
